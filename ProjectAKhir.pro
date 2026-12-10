@@ -1,10 +1,7 @@
 QT       += core gui multimedia
-
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
-
 CONFIG += c++17
 
-# Biar #include "models.h" bisa langsung dipanggil tanpa nulis "src/models.h"
 INCLUDEPATH += $$PWD/src
 
 SOURCES += \
@@ -24,7 +21,10 @@ HEADERS += \
 FORMS += \
     ui/mainwindow.ui
 
-# Otomatis copy folder assets ke direktori build saat aplikasi di-Run
-assets_files.files = $$PWD/assets
-assets_files.path = $$OUT_PWD
-COPIES += assets_files
+assets_debug.files = $$PWD/assets
+assets_debug.path = $$OUT_PWD/debug
+
+assets_release.files = $$PWD/assets
+assets_release.path = $$OUT_PWD/release
+
+COPIES += assets_debug assets_release
